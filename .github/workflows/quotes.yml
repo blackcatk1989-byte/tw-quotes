@@ -1,0 +1,35 @@
+name: tw-quotes
+
+on:
+  schedule:
+    # 台北時間 週一～五 09:00–13:55，每 5 分鐘（GitHub 排程常延遲幾分鐘）
+    - cron: "*/5 1-5 * * 1-5"
+  workflow_dispatch: {}   # 可在 Actions 頁面手動按「Run workflow」測試
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tw-quotes
+  cancel-in-progress: true
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch quotes
+        run: python3 fetch_quotes.py
+
+      - name: Publish to data branch
+        run: |
+          mkdir /tmp/out && cp quotes.json /tmp/out/
+          cd /tmp/out
+          git init -q -b data
+          git config user.name "quotes-bot"
+          git config user.email "quotes-bot@users.noreply.github.com"
+          git add quotes.json
+          git commit -qm "quotes $(TZ=Asia/Taipei date '+%F %T')"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
