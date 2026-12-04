@@ -1,0 +1,180 @@
+{
+ "fetched_at": "2026-12-04 21:42:38 +08:00",
+ "twse_error": "HTTP Error 404: ",
+ "source": "yahoo",
+ "quotes": {
+  "t00": {
+   "name": "^TWII",
+   "price": 40963.46,
+   "prev_close": 41252.0,
+   "change_pct": -0.7,
+   "high": 42466.63,
+   "low": 40937.9,
+   "volume_lots": null,
+   "time": "20261204 13:33:15"
+  },
+  "o00": {
+   "error": "HTTP Error 404: Not Found"
+  },
+  "2329": {
+   "name": "2329.TW",
+   "price": 33.7,
+   "prev_close": 34.55,
+   "change_pct": -2.46,
+   "high": 35.05,
+   "low": 33.35,
+   "volume_lots": 1113,
+   "time": "20261204 13:30:04"
+  },
+  "2330": {
+   "name": "2330.TW",
+   "price": 2260.0,
+   "prev_close": 2315.0,
+   "change_pct": -2.38,
+   "high": 2335.0,
+   "low": 2255.0,
+   "volume_lots": 28030,
+   "time": "20261204 13:30:03"
+  },
+  "2363": {
+   "name": "2363.TW",
+   "price": 43.65,
+   "prev_close": 44.8,
+   "change_pct": -2.57,
+   "high": 45.6,
+   "low": 43.65,
+   "volume_lots": 2299,
+   "time": "20261204 13:30:01"
+  },
+  "8110": {
+   "name": "8110.TW",
+   "price": 33.4,
+   "prev_close": 34.35,
+   "change_pct": -2.77,
+   "high": 35.1,
+   "low": 33.2,
+   "volume_lots": 1405,
+   "time": "20261204 13:30:40"
+  },
+  "6770": {
+   "name": "6770.TW",
+   "price": 52.9,
+   "prev_close": 54.8,
+   "change_pct": -3.47,
+   "high": 56.8,
+   "low": 52.5,
+   "volume_lots": 62555,
+   "time": "20261204 13:30:04"
+  },
+  "8131": {
+   "name": "8131.TW",
+   "price": 50.2,
+   "prev_close": 51.9,
+   "change_pct": -3.28,
+   "high": 52.8,
+   "low": 50.2,
+   "volume_lots": 559,
+   "time": "20261204 13:30:21"
+  },
+  "2367": {
+   "name": "2367.TW",
+   "price": 42.7,
+   "prev_close": 46.0,
+   "change_pct": -7.17,
+   "high": 45.95,
+   "low": 42.6,
+   "volume_lots": 31843,
+   "time": "20261204 13:30:02"
+  },
+  "2402": {
+   "name": "2402.TW",
+   "price": 45.15,
+   "prev_close": 47.1,
+   "change_pct": -4.14,
+   "high": 47.5,
+   "low": 45.1,
+   "volume_lots": 1224,
+   "time": "20261204 13:30:34"
+  },
+  "1432": {
+   "name": "1432.TW",
+   "price": 13.9,
+   "prev_close": 13.85,
+   "change_pct": 0.36,
+   "high": 14.1,
+   "low": 13.9,
+   "volume_lots": 44,
+   "time": "20261204 13:30:02"
+  },
+  "2727": {
+   "name": "2727.TW",
+   "price": 228.0,
+   "prev_close": 228.5,
+   "change_pct": -0.22,
+   "high": 230.0,
+   "low": 227.0,
+   "volume_lots": 157,
+   "time": "20261204 13:30:03"
+  },
+  "8069": {
+   "name": "8069.TWO",
+   "price": 127.0,
+   "prev_close": 128.5,
+   "change_pct": -1.17,
+   "high": 132.0,
+   "low": 126.5,
+   "volume_lots": 8206,
+   "time": "20261204 13:30:30"
+  },
+  "0050": {
+   "name": "0050.TW",
+   "price": 96.4,
+   "prev_close": 99.2,
+   "change_pct": -2.82,
+   "high": 99.85,
+   "low": 96.4,
+   "volume_lots": 99578,
+   "time": "20261204 13:30:02"
+  },
+  "00919": {
+   "name": "00919.TW",
+   "price": 28.05,
+   "prev_close": 28.65,
+   "change_pct": -2.09,
+   "high": 28.58,
+   "low": 28.05,
+   "volume_lots": 193263,
+   "time": "20261204 13:30:02"
+  },
+  "00407A": {
+   "name": "00407A.TW",
+   "price": 7.79,
+   "prev_close": 8.1,
+   "change_pct": -3.83,
+   "high": 8.22,
+   "low": 7.78,
+   "volume_lots": 27135,
+   "time": "20261204 13:30:09"
+  },
+  "00990A": {
+   "name": "00990A.TW",
+   "price": 12.74,
+   "prev_close": 13.1,
+   "change_pct": -2.75,
+   "high": 13.21,
+   "low": 12.74,
+   "volume_lots": 10672,
+   "time": "20261204 13:30:24"
+  },
+  "00992A": {
+   "name": "00992A.TW",
+   "price": 13.56,
+   "prev_close": 14.19,
+   "change_pct": -4.44,
+   "high": 14.37,
+   "low": 13.55,
+   "volume_lots": 89815,
+   "time": "20261204 13:30:04"
+  }
+ }
+}
