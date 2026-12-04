@@ -1,35 +1,54 @@
 name: tw-quotes
 
+# 一天只啟動一次，在同一個 job 裡每 5 分鐘抓一次到收盤（GitHub 的 */5 排程常被延遲或跳過）。
+# 08:40 主觸發；10:15、11:15、12:15 備援觸發（主觸發沒跑時接手；已在跑時會排隊，收盤後自動結束）。
 on:
   schedule:
-    # 台北時間 週一～五 09:00–13:55，每 5 分鐘（GitHub 排程常延遲幾分鐘）
-    - cron: "*/5 1-5 * * 1-5"
-  workflow_dispatch: {}   # 可在 Actions 頁面手動按「Run workflow」測試
+    - cron: "40 0 * * 1-5"
+    - cron: "15 2,3,4 * * 1-5"
+  workflow_dispatch: {}   # 可在 Actions 頁面手動按「Run workflow」立即啟動
 
 permissions:
   contents: write
 
 concurrency:
   group: tw-quotes
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch quotes
-        run: python3 fetch_quotes.py
-
-      - name: Publish to data branch
+      - name: Loop until market close (13:35 Taipei)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          mkdir /tmp/out && cp quotes.json /tmp/out/
-          cd /tmp/out
-          git init -q -b data
-          git config user.name "quotes-bot"
-          git config user.email "quotes-bot@users.noreply.github.com"
-          git add quotes.json
-          git commit -qm "quotes $(TZ=Asia/Taipei date '+%F %T')"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          publish() {
+            rm -rf /tmp/out && mkdir /tmp/out && cp quotes.json /tmp/out/
+            (
+              cd /tmp/out
+              git init -q -b data
+              git config user.name "quotes-bot"
+              git config user.email "quotes-bot@users.noreply.github.com"
+              git add quotes.json
+              git commit -qm "quotes $(TZ=Asia/Taipei date '+%F %T')"
+              for i in 1 2 3; do
+                git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" data && break
+                sleep 10
+              done
+            )
+          }
+          first=1
+          while true; do
+            now=$(TZ=Asia/Taipei date +%H%M)
+            if [ "$first" = 1 ] || { [ "$now" -ge 855 ] && [ "$now" -le 1335 ]; }; then
+              timeout 120 python3 fetch_quotes.py > /dev/null && publish || echo "fetch failed at $now"
+              first=0
+            fi
+            if [ "$now" -gt 1335 ]; then break; fi
+            sleep 300
+          done
